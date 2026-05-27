@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HumanizAI — Humanizador de Texto IA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header__logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              fill="currentColor"/>
+      </svg>
+      <span>HumanizAI</span>
+    </div>
+    <div class="header__actions">
+      <button class="btn-icon-round" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MAIN ───────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero__title">Humaniza tu texto de IA</h1>
+      <p class="hero__sub">
+        Convierte texto de ChatGPT, Gemini, Claude, Copilot y más<br>
+        en escritura que suena auténticamente humana.
+      </p>
+    </section>
+
+    <!-- Controles superiores -->
+    <div class="controls">
+      <!-- Nivel de humanización -->
+      <div class="control-group">
+        <span class="control-label">Nivel</span>
+        <div class="pills" role="radiogroup" aria-label="Nivel de humanización">
+          <button class="pill" data-level="leve" role="radio" aria-checked="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 3v10M3 8h10"/>
+            </svg>
+            Sutil
+          </button>
+          <button class="pill active" data-level="moderado" role="radio" aria-checked="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 8h10M8 4l4 4-4 4"/>
+            </svg>
+            Moderado
+          </button>
+          <button class="pill" data-level="agresivo" role="radio" aria-checked="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 5h10M3 8h10M3 11h10"/>
+            </svg>
+            Agresivo
+          </button>
+        </div>
+      </div>
+
+      <!-- Idioma -->
+      <div class="control-group">
+        <span class="control-label">Idioma</span>
+        <div class="select-wrap">
+          <select id="language" aria-label="Idioma del texto">
+            <option value="es" selected>🇪🇸 Español</option>
+            <option value="en">🇺🇸 English</option>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 10 6" fill="currentColor">
+            <path d="M0 0l5 6 5-6z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editor de dos paneles -->
+    <div class="editor">
+
+      <!-- Panel Entrada -->
+      <div class="panel panel--input">
+        <div class="panel__header">
+          <span class="panel__label">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+              <path fill-rule="evenodd" d="M2 4a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 0v12h12V4H4z" clip-rule="evenodd"/>
+              <path d="M6 7h8M6 10h8M6 13h5"/>
+            </svg>
+            Texto IA
+          </span>
+          <div class="panel__actions">
+            <span class="word-count" id="inputCount">0 palabras</span>
+            <button class="btn-sm" id="pasteBtn" title="Pegar desde portapapeles">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13">
+                <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/>
+                <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/>
+              </svg>
+              Pegar
+            </button>
+            <button class="btn-sm btn-sm--ghost" id="clearBtn" title="Limpiar texto">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+              </svg>
+              Limpiar
+            </button>
+          </div>
+        </div>
+        <textarea
+          id="inputText"
+          class="panel__textarea"
+          placeholder="Pega aquí el texto generado por IA…"
+          spellcheck="false"
+          maxlength="12000"
+        ></textarea>
+        <div class="panel__footer">
+          <div class="char-bar">
+            <div class="char-bar__fill" id="charBarFill"></div>
+          </div>
+          <span class="char-count" id="charCount">0 / 12,000</span>
+        </div>
+      </div>
+
+      <!-- Botón central -->
+      <div class="editor__divider">
+        <button class="humanize-btn" id="humanizeBtn" aria-label="Humanizar texto">
+          <span class="humanize-btn__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+          <span class="humanize-btn__label">Humanizar</span>
+        </button>
+      </div>
+
+      <!-- Panel Salida -->
+      <div class="panel panel--output">
+        <div class="panel__header">
+          <span class="panel__label">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14">
+              <circle cx="10" cy="10" r="8"/>
+              <path d="M7 10l2 2 4-4"/>
+            </svg>
+            Texto Humanizado
+          </span>
+          <div class="panel__actions">
+            <span class="word-count" id="outputCount">0 palabras</span>
+            <button class="btn-sm" id="copyBtn" title="Copiar al portapapeles" disabled>
+              <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13">
+                <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/>
+                <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/>
+              </svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div id="outputArea" class="panel__output">
+          <div class="output-placeholder" id="outputPlaceholder">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40" opacity=".3">
+              <path d="M24 6L29.45 17.1L41 18.7L32.5 26.9L34.9 38.4L24 32.7L13.1 38.4L15.5 26.9L7 18.7L18.55 17.1L24 6Z"/>
+            </svg>
+            <span>El resultado aparecerá aquí</span>
+          </div>
+          <div class="output-loading" id="outputLoading" style="display:none">
+            <div class="spinner"></div>
+            <span>Humanizando<span class="dots"></span></span>
+          </div>
+          <div class="output-text" id="outputText" style="display:none"></div>
+        </div>
+      </div>
+
+    </div><!-- /editor -->
+
+    <!-- Barra de estadísticas (aparece después de humanizar) -->
+    <div class="stats-bar" id="statsBar" style="display:none" aria-live="polite">
+      <div class="stat">
+        <span class="stat__label">Palabras originales</span>
+        <span class="stat__value" id="statOrigWords">—</span>
+      </div>
+      <div class="stat stat--sep"></div>
+      <div class="stat">
+        <span class="stat__label">Palabras resultado</span>
+        <span class="stat__value" id="statHumWords">—</span>
+      </div>
+      <div class="stat stat--sep"></div>
+      <div class="stat">
+        <span class="stat__label">Nivel aplicado</span>
+        <span class="stat__value" id="statLevel">—</span>
+      </div>
+      <div class="stat stat--sep stat--sep--hide"></div>
+      <div class="stat stat--cache">
+        <span class="stat__label">Modelo</span>
+        <span class="stat__value" id="statCache">—</span>
+      </div>
+    </div>
+
+    <!-- Toast de notificación -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <span>HumanizAI · Powered by Claude Sonnet</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
