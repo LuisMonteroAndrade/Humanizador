@@ -55,7 +55,7 @@ http://localhost:3000
 | **Límite** | 12,000 caracteres por solicitud |
 | **Stats** | Palabras, nivel aplicado, modelo usado |
 
-## 🎯 Niveles de humanización
+##  Niveles de humanización
 
 - **Sutil** — Elimina frases de transición obvias, añade contracciones, varía inicios. Para textos formales o académicos.
 - **Moderado** *(recomendado)* — Reestructura párrafos, añade personalidad, varía el ritmo. Equilibrio perfecto.
