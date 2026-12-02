@@ -6,7 +6,7 @@ Transforma texto producido por ChatGPT, Gemini, Claude, Copilot y más en escrit
 
 ---
 
-## 🚀 Configuración rápida
+##  Configuración rápida
 
 ### 1. Obtén tu API key de Gemini (gratis, sin tarjeta)
 → **https://aistudio.google.com/app/apikey**
@@ -44,7 +44,7 @@ http://localhost:3000
 
 ---
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 | Característica | Detalle |
 |---|---|
@@ -61,16 +61,16 @@ http://localhost:3000
 - **Moderado** *(recomendado)* — Reestructura párrafos, añade personalidad, varía el ritmo. Equilibrio perfecto.
 - **Agresivo** — Reescritura completa con voz humana clara, tono conversacional. Para máxima naturalidad.
 
-## 💰 ¿Cuánto cuesta?
+##  ¿Cuánto cuesta?
 
 **Nada.** Google Gemini 2.0 Flash tiene una capa gratuita muy generosa:
-- ✅ 15 solicitudes por minuto
-- ✅ 1,000,000 tokens por día
-- ✅ Sin tarjeta de crédito
+-  15 solicitudes por minuto
+-  1,000,000 tokens por día
+-  Sin tarjeta de crédito
 
 ---
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```
 Humanizador/
